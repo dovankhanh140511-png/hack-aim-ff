@@ -11,8 +11,8 @@ android {
         applicationId "com.kindmops.ffaim"
         minSdk 26
         targetSdk 34
-        versionCode project.hasProperty('versionCode') ? project.property('versionCode').toInteger() : 1
-        versionName project.hasProperty('versionName') ? project.property('versionName').toString() : "0.1.0"
+        versionCode = (project.findProperty("versionCode") ?: 1) as int
+        versionName = (project.findProperty("versionName") ?: "0.1.0") as String
     }
 
     buildTypes {
@@ -34,4 +34,7 @@ dependencies {
     implementation 'androidx.core:core-ktx:1.12.0'
     implementation 'androidx.appcompat:appcompat:1.6.1'
     implementation 'com.google.android.material:material:1.11.0'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
+    implementation 'org.tensorflow:tensorflow-lite:2.14.0'
+    implementation 'org.tensorflow:tensorflow-lite-support:0.4.4'
 }
