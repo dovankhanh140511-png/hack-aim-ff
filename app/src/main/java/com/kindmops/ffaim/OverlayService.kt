@@ -41,7 +41,7 @@ class OverlayService : Service() {
     private lateinit var prefs: SharedPreferences
     private lateinit var windowManager: WindowManager
     private var overlayView: OverlayView? = null
-    private lateinit var detector: ScreenDetector
+    private lateinit var detector: Detector
     private val engine = AimEngine()
     private var projection: MediaProjection? = null
     private var virtualDisplay: VirtualDisplay? = null
@@ -55,7 +55,12 @@ class OverlayService : Service() {
         super.onCreate()
         prefs = getSharedPreferences("cfg", MODE_PRIVATE)
         windowManager = getSystemService(WINDOW_SERVICE) as WindowManager
-        detector = ScreenDetector(this)
+        detector = if (prefs.getBoolean("stub", true)) {
+            val dm = resources.displayMetrics
+            StubDetector(dm.widthPixels, dm.heightPixels)
+        } else {
+            ScreenDetector(this)
+        }
         setupOverlay()
         startForegroundWithType()
         startProjection()
